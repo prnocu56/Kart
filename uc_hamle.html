@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Üç Hamle — Kart Düellosu</title>
+<style>
+:root{--bg:#101218;--panel:#191d27;--panel2:#202634;--line:#30394a;--text:#edf1f8;--muted:#929daf;--accent:#d8b36a;--green:#79c6a0;--red:#e58a8a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293244 0%,#101218 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#293244;color:var(--text);padding:11px 16px;border-radius:10px;transition:.15s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:var(--accent);color:#171717;border-color:var(--accent);font-weight:750}.subtle{background:transparent}.danger{color:#f1a0a0}
+.wrap{max-width:1100px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{font-weight:850;letter-spacing:.16em;font-size:13px;color:var(--accent)}.brand span{color:#fff}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.04em}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.screen{display:none}.screen.active{display:block}.intro{max-width:640px;margin:7vh auto 0;text-align:center}.intro p{color:var(--muted);max-width:520px;margin:0 auto 25px}.panel{background:linear-gradient(145deg,#1c222e,#171b24);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 55px #0003}
+.entry{max-width:460px;margin:28px auto 0;text-align:left}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input{width:100%;background:#10141c;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;outline:none}.field input:focus{border-color:var(--accent)}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions>*{flex:1}.status{margin-top:14px;min-height:20px;color:var(--muted);font-size:13px}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.gamehead h1{font-size:25px;margin:0}.board{background:linear-gradient(145deg,#26352f,#1b2825 70%);border:1px solid #3c5148;border-radius:24px;padding:clamp(12px,3vw,25px);box-shadow:inset 0 0 0 5px #17221f,0 25px 70px #0005}
+.opponentbar,.playerbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 13px}.playername{font-weight:750}.score{font-size:12px;color:#b9c8bd}
+.rowlabel{font-size:10px;letter-spacing:.15em;color:#a9b8ad;text-transform:uppercase;margin:13px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:600px;margin:auto}
+.slot{min-height:122px;border:1px dashed #617267;background:#ffffff08;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;padding:8px}
+.slot .pos{position:absolute;top:6px;left:8px;color:#9eafa3;font-size:10px}.slot .empty{font-size:12px;color:#819187}
+.card{width:74px;height:104px;border-radius:10px;border:2px solid #d4c39c;background:linear-gradient(145deg,#f7f0dc,#d8cba9);color:#23231f;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 12px #0005;position:relative;flex-shrink:0;user-select:none}
+.card .num{font-size:28px;font-weight:900;line-height:1}.card .mark{font-size:9px;letter-spacing:.1em;margin-top:6px}.card .corner{position:absolute;top:5px;left:7px;font-size:9px;font-weight:800}.card.back{background:repeating-linear-gradient(45deg,#263d58,#263d58 5px,#344f70 5px,#344f70 10px);border-color:#a8bdd0;color:#e5edf6}.card.back:after{content:"◆";font-size:25px;color:#d6b56f}.card.same{background:linear-gradient(145deg,#e7d5a5,#b88b42);border-color:#fff0bd}.card.rare{background:linear-gradient(145deg,#fff4d3,#d2a64f);border-color:#fff2bc;box-shadow:0 0 18px #eac46a66}
+.slot .card{transform:rotate(-1deg)}.middleline{height:1px;background:#91a2942b;margin:18px 0}
+.handpanel{margin-top:16px;background:#111a17a8;border:1px solid #53645a;border-radius:16px;padding:14px}.handtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.hand{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 9px;min-height:120px}.hand .card{width:67px;height:95px;cursor:pointer}.hand .card.selected{outline:3px solid var(--accent);outline-offset:3px;transform:translateY(-5px)}.hand .card .num{font-size:25px}
+.bottominfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.info{border:1px solid var(--line);background:#171d26;border-radius:12px;padding:12px}.info strong{display:block;font-size:13px}.info span{font-size:12px;color:var(--muted)}
+.readybar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.log{margin-top:12px;padding:12px;background:#10151d;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;max-height:95px;overflow:auto}
+.winner{font-size:21px;color:var(--accent);font-weight:800}.hide{display:none!important}
+@media(max-width:560px){.wrap{padding:15px 11px 35px}.panel{padding:17px}.board{border-radius:17px}.slot{min-height:105px;padding:5px}.card{width:61px;height:88px}.card .num{font-size:23px}.hand .card{width:58px;height:83px}.hand .card .num{font-size:22px}.bottominfo{grid-template-columns:1fr}.gamehead h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">ÜÇ <span>HAMLE</span></div><div class="pill" id="connectionBadge">Çevrimiçi oda oyunu</div></div>
+ <section class="screen active" id="home">
+  <div class="intro"><div class="pill">2 OYUNCU · 3 SLOT · GİZLİ DESTELER</div><h1>Kartlarını seç.<br><span style="color:var(--accent)">Üç hamlede</span> kazan.</h1><p>Üç kartını gizlice yerleştir, rakibinle aynı anda aç ve elindeki kartları ilk bitiren ol.</p></div>
+  <div class="panel entry">
+   <div class="field"><label>OYUNCU ADIN</label><input id="nameInput" maxlength="18" placeholder="Adını yaz"></div>
+   <div class="actions"><button class="primary" id="createBtn">Oda kur</button><button id="joinBtn">Odaya katıl</button></div>
+   <div class="field hide" id="roomField"><label>ODA KODU</label><input id="roomInput" maxlength="30" placeholder="Oda kodunu gir"></div>
+   <div class="status" id="homeStatus">Oda kurarak arkadaşına gönderebileceğin bir kod oluştur.</div>
+   <div class="small" style="margin-top:14px">Bağlantı için internet gerekir. Oda sahibi oyunu kendi tarayıcısında saklar; oda kapatılırsa oyun sona erer.</div>
+  </div>
+ </section>
+ <section class="screen" id="game">
+  <div class="gamehead"><h1>Kart düellosu</h1><div class="actions" style="flex:0;align-items:center"><span class="pill" id="roomLabel">ODA —</span><button class="subtle" id="leaveBtn">Ayrıl</button></div></div>
+  <div class="board">
+   <div class="opponentbar"><div><div class="playername" id="opName">Rakip</div><div class="score" id="opState">Bağlandı</div></div><div class="pill" id="opCount">— kart</div></div>
+   <div class="rowlabel">Rakibin slotları</div><div class="slots" id="opSlots"></div>
+   <div class="middleline"></div>
+   <div class="rowlabel">Senin slotların</div><div class="slots" id="mySlots"></div>
+   <div class="handpanel">
+    <div class="handtop"><div><strong>Elindeki kartlar</strong><div class="small" id="handHint">3 kart seçip slotlara yerleştir.</div></div><span class="pill" id="deckCount">Deste: 3</span></div>
+    <div class="hand" id="hand"></div>
+    <div class="readybar"><span class="small" id="readyText">Henüz hazır değilsin.</span><button class="primary" id="readyBtn" disabled>Hazırım</button></div>
+   </div>
+  </div>
+  <div class="bottominfo"><div class="info"><strong>Yenen kartlar</strong><span id="wonCount">0 kart</span></div><div class="info"><strong>Tur sırası</strong><span id="turnInfo">İki oyuncunun da hazır olması bekleniyor.</span></div></div>
+  <div class="log" id="log">Oyun günlüğü burada görünecek.</div>
+  <div class="panel hide" id="endPanel" style="margin-top:14px;text-align:center"><div class="winner" id="winnerText"></div><p class="muted">Düello tamamlandı.</p><button class="primary" onclick="location.reload()">Ana menü</button></div>
+ </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+let peer=null, conn=null, host=false, room='', playerName='', myId='', state=null, selected=null, placement=[null,null,null], logs=[];
+const positions=['Sol','Orta','Sağ'];
+const STORE='uc-hamle-room-v1';
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function say(t){$('homeStatus').textContent=t}
+function log(t){logs.unshift(t);logs=logs.slice(0,8);$('log').innerHTML=logs.map(x=>'• '+escapeHtml(x)).join('<br>')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function newCard(){let r=Math.random();if(r<0.004)return {id:crypto.randomUUID(),n:100,type:'same'};if(r<0.0007)return {id:crypto.randomUUID(),n:100,type:'rare'};return {id:crypto.randomUUID(),n:rand(68,89),type:'normal'}}
+function makePlayer(name){return {name,hand:Array.from({length:6},newCard),deck:Array.from({length:12},newCard),slots:[null,null,null],won:[],ready:false}}
+function cardHTML(c,back=false){if(back)return '<div class="card back"></div>';return `<div class="card ${c.type==='same'?'same':c.type==='rare'?'rare':''}"><span class="corner">UH</span><span class="num">${c.n}</span><span class="mark">${c.type==='same'?'AYNA KART':c.type==='rare'?'NADİR 100':'KART'}</span></div>`}
+function getMine(){return state.players[myId]}
+function getOpponentId(){return Object.keys(state.players).find(k=>k!==myId)}
+function snapshot(){return JSON.parse(JSON.stringify(state))}
+function persist(){if(host&&state)localStorage.setItem(STORE,JSON.stringify({room,state}))}
+function sendToGuest(){if(host&&conn&&conn.open)conn.send({type:'state',state:snapshot()})}
+function update(){if(!state)return;let me=getMine(),opp=state.players[getOpponentId()];$('opName').textContent=opp?.name||'Rakip bekleniyor';$('opState').textContent=opp?(opp.ready?'Hazır':'Kartlarını seçiyor'):'Bağlantı bekleniyor';$('opCount').textContent=opp?`${opp.hand.length+opp.deck.length} kart`:'—';
+$('deckCount').textContent=`Deste: ${me.deck.length}`;$('wonCount').textContent=`${me.won.length} kart`;$('readyText').textContent=me.ready?'Hazırsın. Rakip bekleniyor.':'Üç kart yerleştir ve hazır ol.';$('readyBtn').textContent=me.ready?'Hazır bekliyorsun':'Hazırım';$('readyBtn').disabled=me.ready||placement.some(x=>!x);
+$('handHint').textContent=state.phase==='reveal'?'Kartlar açılıyor…':'Bir karta dokun, sonra boş slota dokun.';
+renderSlots();renderHand();$('turnInfo').textContent=state.phase==='reveal'?`${positions[[2,1,0][state.round]]} slotu açılıyor.`:opp?.ready?'Rakip hazır. Senin hamlen bekleniyor.':'İki oyuncunun da hazır olması bekleniyor.';
+if(state.phase==='finished'){$('endPanel').classList.remove('hide');$('winnerText').textContent=state.winner===myId?'Kazandın!':'Rakip kazandı.'}
+}
+function renderSlots(){let me=getMine(),opp=state.players[getOpponentId()];$('mySlots').innerHTML='';$('opSlots').innerHTML='';for(let i=0;i<3;i++){let a=document.createElement('div');a.className='slot';a.innerHTML=`<span class="pos">${positions[i]}</span>`;if(me.slots[i])a.innerHTML+=cardHTML(me.slots[i]);else a.innerHTML+='<span class="empty">Boş slot</span>';if(!me.ready&&state.phase==='setup')a.onclick=()=>place(i);$('mySlots').appendChild(a);
+let b=document.createElement('div');b.className='slot';b.innerHTML=`<span class="pos">${positions[i]}</span>`;let showOpp=state.phase==='reveal'||state.phase==='finished';if(opp?.slots[i])b.innerHTML+=showOpp?cardHTML(opp.slots[i]):cardHTML(null,true);else b.innerHTML+='<span class="empty">Bekleniyor</span>';$('opSlots').appendChild(b)}}
+function renderHand(){let me=getMine();$('hand').innerHTML='';me.hand.forEach(c=>{let wrap=document.createElement('div');wrap.innerHTML=cardHTML(c);let el=wrap.firstElementChild;if(selected===c.id)el.classList.add('selected');el.onclick=()=>{if(me.ready||state.phase!=='setup')return;selected=selected===c.id?null:c.id;renderHand()};$('hand').appendChild(el)})}
+function place(i){let me=getMine();if(selected===null||me.ready)return;let c=me.hand.find(x=>x.id===selected);if(!c)return;let old=me.slots[i];if(old){me.hand.push(old)}me.hand=me.hand.filter(x=>x.id!==selected);me.slots[i]=c;selected=null;placement=me.slots.map(x=>x?x.id:null);if(host){persist();sendToGuest()}else send({type:'place',slots:me.slots});update()}
+function send(msg){if(host){handleMessage(myId,msg)}else if(conn&&conn.open)conn.send(msg)}
+function ready(){let me=getMine();if(me.slots.some(x=>!x))return;me.ready=true;if(host){persist();sendToGuest();checkReady()}else send({type:'ready'});update()}
+function checkReady(){if(Object.keys(state.players).length===2&&Object.values(state.players).every(p=>p.ready)){state.phase='reveal';state.round=0;log('İki oyuncu da hazır. Kartlar açılıyor.');persist();sendToGuest();update();setTimeout(revealRound,900)}}
+function revealRound(){if(!host||state.phase!=='reveal')return;let ids=Object.keys(state.players),a=state.players[ids[0]],b=state.players[ids[1]],i=[2,1,0][state.round],ca=a.slots[i],cb=b.slots[i];if(!ca||!cb)return;
+let msg=`${positions[i]} slotu: ${a.name} ${ca.n} — ${b.name} ${cb.n}. `;
+if(ca.n>cb.n){a.won.push(ca);b.hand.push(cb);if(b.deck.length)b.hand.push(b.deck.pop());msg+=`${a.name} kazandı; ${b.name} kartını geri aldı ve desteden çekti.`}
+else if(cb.n>ca.n){b.won.push(cb);a.hand.push(ca);if(a.deck.length)a.hand.push(a.deck.pop());msg+=`${b.name} kazandı; ${a.name} kartını geri aldı ve desteden çekti.`}
+else{a.won.push(ca);b.won.push(cb);msg+='Berabere! İki kart da kazanılanlara gitti.'}
+a.slots[i]=null;b.slots[i]=null;
+log(msg);persist();sendToGuest();update();
+if(state.round<2){state.round++;persist();sendToGuest();setTimeout(revealRound,1800)}else finishRound()}
+function finishRound(){let ids=Object.keys(state.players),empty=ids.filter(id=>state.players[id].hand.length===0&&state.players[id].deck.length===0);if(empty.length){state.phase='finished';state.winner=empty.length===2?null:empty[0];if(!state.winner)log('Oyun berabere bitti.');else log(state.players[state.winner].name+' oyunu kazandı!');}
+else{state.phase='setup';state.round=0;for(let p of Object.values(state.players)){p.ready=false;p.slots=[null,null,null]}log('Yeni tur! Kartlarını yeniden yerleştir.')}
+persist();sendToGuest();update()}
+function handleMessage(from,msg){if(!host||!state||!msg)return;let p=state.players[from];if(!p)return;
+if(msg.type==='place'&&state.phase==='setup'&&!p.ready){let cards=msg.slots;if(!Array.isArray(cards)||cards.length!==3)return;let valid=cards.every(c=>c===null||p.hand.some(h=>h.id===c.id)||p.slots.some(s=>s?.id===c.id));if(!valid)return;p.slots=cards;p.hand=p.hand.filter(h=>!cards.some(c=>c?.id===h.id));persist();sendToGuest();update()}
+if(msg.type==='ready'&&state.phase==='setup'&&p.slots.every(Boolean)){p.ready=true;persist();sendToGuest();checkReady()}
+}
+function bindConnection(c){conn=c;c.on('open',()=>{if(host){state.players[c.peer]=makePlayer('Rakip');persist();c.send({type:'welcome',id:c.peer,state:snapshot()});log('Rakip bağlandı.');update()}else{c.send({type:'join',name:playerName});$('homeStatus').textContent='Odaya bağlanılıyor…'}});
+c.on('data',msg=>{if(host){if(msg.type==='join'){state.players[c.peer].name=String(msg.name||'Rakip').slice(0,18);persist();sendToGuest();update()}else handleMessage(c.peer,msg)}else if(msg.type==='welcome'){myId=msg.id;state=msg.state;room=msg.room||room;myId=Object.keys(state.players).find(k=>state.players[k].name===playerName)||myId;placement=[null,null,null];show('game');$('roomLabel').textContent='ODA '+room;log('Odaya bağlandın.');update()}else if(msg.type==='state'){state=msg.state;if(!state.players[myId])myId=Object.keys(state.players).find(k=>state.players[k].name===playerName)||Object.keys(state.players)[1];update()}});
+c.on('close',()=>{if(host){log('Rakibin bağlantısı kesildi.');delete state.players[c.peer];persist();update()}else{$('connectionBadge').textContent='Bağlantı kesildi'}});c.on('error',e=>{console.error(e);say('Bağlantı hatası: '+e.type)})}
+function create(){playerName=$('nameInput').value.trim();if(!playerName)return say('Önce oyuncu adını yaz.');if(!window.Peer)return say('PeerJS yüklenemedi. İnternet bağlantını kontrol et.');host=true;myId='host-'+Math.random().toString(36).slice(2,9);room=Math.random().toString(36).slice(2,8).toUpperCase();state={phase:'setup',round:0,players:{}};state.players[myId]=makePlayer(playerName);peer=new Peer('uchamle-'+room.toLowerCase());peer.on('open',()=>{localStorage.setItem(STORE,JSON.stringify({room,state}));$('homeStatus').textContent='Oda hazır! Kod: '+room+' — arkadaşına bu kodu gönder.';$('connectionBadge').textContent='Oda açık';$('roomLabel').textContent='ODA '+room;show('game');update();});peer.on('connection',c=>{if(conn&&conn.open){c.close();return}bindConnection(c)});peer.on('error',e=>{say('Oda açılamadı: '+e.type+'. Yeni oda kurmayı dene.');host=false})}
+function join(){playerName=$('nameInput').value.trim();room=$('roomInput').value.trim().toUpperCase();if(!playerName)return say('Önce oyuncu adını yaz.');if(!room)return say('Oda kodunu gir.');host=false;peer=new Peer();peer.on('open',()=>{conn=peer.connect('uchamle-'+room.toLowerCase(),{reliable:true});bindConnection(conn)});peer.on('error',e=>say('Bağlantı kurulamadı: '+e.type+'. Oda kodunu kontrol et.'))}
+$('createBtn').onclick=create;$('joinBtn').onclick=()=>{$('roomField').classList.remove('hide');if($('roomInput').value.trim())join();else say('Oda kodunu yaz, sonra tekrar “Odaya katıl”a bas.')};$('readyBtn').onclick=ready;$('leaveBtn').onclick=()=>{if(conn)conn.close();if(peer)peer.destroy();show('home');$('connectionBadge').textContent='Çevrimiçi oda oyunu'};
+})();
+</script>
+</body>
+</html>
